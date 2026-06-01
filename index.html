@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caffeine Cafe & Reservasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <section id="page-home" class="page active">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80')"></div>
+    <div class="home-content">
+      <div class="brand-block">
+        <img src="logo.png" class="brand-icon" alt="coffee" />
+        <h1 class="brand-name">CAFFEINE</h1>
+        <div class="brand-line"></div>
+        <p class="brand-tagline">Nikmati Rasanya</p>
+      </div>
+      <nav class="home-nav">
+        <button class="nav-btn" onclick="navigate('menu')">
+          <i class="fa-solid fa-mug-hot"></i> MENU
+        </button>
+        <button class="nav-btn" onclick="navigate('reservasi')">
+          <i class="fa-solid fa-calendar-check"></i> RESERVASI
+        </button>
+        <button class="nav-btn" onclick="navigate('event')">
+          <i class="fa-solid fa-champagne-glasses"></i> BUFFET MENU EVENT
+        </button>
+      </nav>
+    </div>
+    <div class="hero-bottom">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80" alt="coffee beans" class="hero-bottom-img" />
+      <div class="hero-bottom-overlay"></div>
+    </div>
+  </section>
+
+  <!-- MENUSHIZZ -->
+  <section id="page-menu" class="page">
+    <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80')"></div>
+    <header class="page-header">
+      <button class="back-btn" onclick="navigate('home')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+      <h2 class="page-title">MENU</h2>
+      <div class="cart-btn" onclick="navigate('cart')">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </header>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-tab="black"><i class="fa-solid fa-circle"></i> Black</button>
+      <button class="tab-btn" data-tab="white"><i class="fa-solid fa-circle-half-stroke"></i> White</button>
+      <button class="tab-btn" data-tab="nonkopi"><i class="fa-solid fa-droplet"></i> Non-Coffee</button>
+      <button class="tab-btn" data-tab="tapbar"><i class="fa-solid fa-beer-mug-empty"></i> Tapbar</button>
+      <button class="tab-btn" data-tab="artisan"><i class="fa-solid fa-leaf"></i> Artisan Tea</button>
+      <button class="tab-btn" data-tab="signature"><i class="fa-solid fa-star"></i> Signature</button>
+      <button class="tab-btn" data-tab="smoothies"><i class="fa-solid fa-blender"></i> Smoothies</button>
+      <button class="tab-btn" data-tab="canned"><i class="fa-solid fa-jar"></i> Canned</button>
+      <button class="tab-btn" data-tab="juiced"><i class="fa-solid fa-lemon"></i> Juiced</button>
+      <button class="tab-btn" data-tab="makanan"><i class="fa-solid fa-utensils"></i> Makanan</button>
+      <button class="tab-btn" data-tab="dessert"><i class="fa-solid fa-cake-candles"></i> Dessert</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid"></div>
+
+    <div class="float-cart" onclick="navigate('cart')" id="float-cart" style="display:none">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span>Lihat Keranjang</span>
+      <span class="float-total" id="float-total">Rp 0</span>
+    </div>
+  </section>
+
+  <!-- PAK AJANG -->
+  <section id="page-cart" class="page">
+    <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80')"></div>
+    <header class="page-header">
+      <button class="back-btn" onclick="navigate('menu')"><i class="fa-solid fa-arrow-left"></i> Menu</button>
+      <h2 class="page-title">KERANJANG</h2>
+      <div></div>
+    </header>
+    <div class="cart-list" id="cart-list"></div>
+    <div class="cart-summary" id="cart-summary"></div>
+    <button class="nav-btn order-btn" onclick="placeOrder()">
+      <i class="fa-solid fa-paper-plane"></i> PESAN SEKARANG
+    </button>
+  </section>
+
+  <!-- RESERVASI SUM -->
+  <section id="page-reservasi" class="page">
+    <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80')"></div>
+    <header class="page-header">
+      <button class="back-btn" onclick="navigate('home')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+      <h2 class="page-title">RESERVASI</h2>
+      <div></div>
+    </header>
+    <div class="form-wrap">
+      <div class="form-group">
+        <label><i class="fa-solid fa-user"></i> Nama Lengkap</label>
+        <input type="text" id="res-nama" placeholder="Masukkan nama Anda" />
+      </div>
+      <div class="form-group">
+        <label><i class="fa-brands fa-whatsapp"></i> Nomor HP / WhatsApp</label>
+        <input type="tel" id="res-hp" placeholder="08xxxxxxxxxx" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fa-solid fa-calendar"></i> Tanggal</label>
+          <input type="date" id="res-tanggal" />
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-clock"></i> Jam</label>
+          <input type="time" id="res-jam" min="08:00" max="22:00" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-users"></i> Jumlah Tamu</label>
+        <div class="qty-control">
+          <button onclick="changeGuest(-1)"><i class="fa-solid fa-minus"></i></button>
+          <span id="guest-count">2</span>
+          <button onclick="changeGuest(1)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-chair"></i> Pilih Meja</label>
+        <div class="table-grid" id="table-grid"></div>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-note-sticky"></i> Catatan Khusus</label>
+        <textarea id="res-catatan" placeholder="Alergi, preferensi tempat duduk, dll."></textarea>
+      </div>
+      <button class="nav-btn" onclick="submitReservasi()">
+        <i class="fa-solid fa-circle-check"></i> KONFIRMASI RESERVASI
+      </button>
+    </div>
+  </section>
+
+  <!-- EVENT SHI -->
+  <section id="page-event" class="page">
+    <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80')"></div>
+    <header class="page-header">
+      <button class="back-btn" onclick="navigate('home')"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+      <h2 class="page-title">BUFFET MENU EVENT</h2>
+      <div></div>
+    </header>
+    <div class="event-hero">
+      <p class="event-sub">Jadikan momen Anda tak terlupakan bersama Caffeine</p>
+    </div>
+    <div class="event-packages" id="event-packages"></div>
+    <div class="form-wrap" style="margin-top:2rem">
+      <h3 class="section-label"><i class="fa-solid fa-envelope-open-text"></i> Pesan Paket Event</h3>
+      <div class="form-group">
+        <label><i class="fa-solid fa-building"></i> Nama / Institusi</label>
+        <input type="text" id="ev-nama" placeholder="Nama Anda atau perusahaan" />
+      </div>
+      <div class="form-group">
+        <label><i class="fa-brands fa-whatsapp"></i> Nomor HP / WhatsApp</label>
+        <input type="tel" id="ev-hp" placeholder="08xxxxxxxxxx" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fa-solid fa-calendar"></i> Tanggal Event</label>
+          <input type="date" id="ev-tanggal" />
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-person"></i> Estimasi Tamu</label>
+          <input type="number" id="ev-tamu" placeholder="Misal: 50" min="10" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-box-open"></i> Paket Dipilih</label>
+        <select id="ev-paket">
+          <option value="">Pilih Paket</option>
+          <option value="Paket 1">Paket 1 Rp 150.000/pax</option>
+          <option value="Paket 2">Paket 2 Rp 250.000/pax</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-pen-to-square"></i> Deskripsi Acara</label>
+        <textarea id="ev-deskripsi" placeholder="Ulang tahun, seminar, pernikahan, dll."></textarea>
+      </div>
+      <button class="nav-btn" onclick="submitEvent()">
+        <i class="fa-solid fa-paper-plane"></i> KIRIM PERMINTAAN
+      </button>
+    </div>
+  </section>
+
+  <!-- BWEHASIL -->
+  <div class="modal-overlay" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3 class="modal-title" id="modal-title">Berhasil!</h3>
+      <p class="modal-msg" id="modal-msg"></p>
+      <button class="nav-btn" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
